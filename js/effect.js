@@ -148,6 +148,8 @@ $('document').ready(function(){
 
 	$('#light_candle').click(function(){
 		$('.fuego').fadeIn('slow');
+		// Hiện thêm dòng chữ gợi ý thổi nến
+        $('#blow_instruction').fadeIn('slow');
 		$(this).fadeOut('slow').promise().done(function(){
 			$('#wish_message').fadeIn('slow');
 		});
@@ -204,6 +206,89 @@ $('document').ready(function(){
 		msgLoop(0);
 	});
 
+	// SỰ KIỆN CLICK VÀO NẾN ĐỂ THỔI
+	$('.velas').click(function() {
+		if ($('.fuego').is(':visible')) {
+			// 1. Tắt lửa và ẩn chữ gợi ý
+			$('.fuego').fadeOut('fast');
+			$('#blow_instruction').fadeOut('fast');
+			
+			// 2. Chuyển sang nền lãng mạn (không dùng màu đen nữa)
+			$('body').addClass('romantic-mode');
+			
+			// 3. Tắt nhạc cũ (tuỳ chọn) hoặc làm nhỏ đi
+			// $('.song')[0].volume = 0.5; 
+
+			// 4. Kích hoạt pháo hoa
+			$('#fireworksCanvas').fadeIn();
+			startFireworks();
+			
+			// 5. Hiện dòng chữ siêu to sau 1 giây
+			setTimeout(function() {
+				$('#big_hbd_text').addClass('show');
+			}, 1000);
+		}
+	});
+
+	// HÀM TẠO HIỆU ỨNG PHÁO HOA (HTML5 Canvas)
+	function startFireworks() {
+		const canvas = document.getElementById('fireworksCanvas');
+		const ctx = canvas.getContext('2d');
+		canvas.width = window.innerWidth;
+		canvas.height = window.innerHeight;
+		
+		let particles = [];
+		
+		function createFirework(x, y) {
+			const colors = ['#ff0055', '#00ff66', '#33ccff', '#ffcc00', '#ff00ff', '#ffffff'];
+			for (let i = 0; i < 150; i++) {
+				particles.push({
+					x: x,
+					y: y,
+					vx: (Math.random() - 0.5) * (Math.random() * 15 + 5),
+					vy: (Math.random() - 0.5) * (Math.random() * 15 + 5),
+					color: colors[Math.floor(Math.random() * colors.length)],
+					alpha: 1,
+					size: Math.random() * 3 + 1.5
+				});
+			}
+		}
+
+		function animate() {
+			requestAnimationFrame(animate);
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			
+			particles.forEach((p, index) => {
+				p.x += p.vx;
+				p.y += p.vy;
+				p.vy += 0.15; // Lực hút trái đất (trọng lực)
+				p.alpha -= 0.015; // Tốc độ mờ dần
+				
+				ctx.globalAlpha = Math.max(0, p.alpha);
+				ctx.fillStyle = p.color;
+				ctx.beginPath();
+				ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+				ctx.fill();
+				
+				// Xoá hạt khi mờ hẳn
+				if (p.alpha <= 0) particles.splice(index, 1);
+			});
+		}
+		
+		animate();
+		
+		// Tự động bắn pháo hoa ở các vị trí ngẫu nhiên nhiều lần
+		let times = 0;
+		let interval = setInterval(() => {
+			createFirework(
+				Math.random() * canvas.width, 
+				(Math.random() * canvas.height) / 2 // Bắn ở nửa trên màn hình
+			);
+			times++;
+			if (times > 15) clearInterval(interval); // Dừng lại sau 15 quả
+		}, 600);
+	}
+
 });
 
 // Zoom (lightbox) feature
@@ -224,4 +309,3 @@ $('#lightbox').click(function(e) {
 
 
 
-//alert('hello');
