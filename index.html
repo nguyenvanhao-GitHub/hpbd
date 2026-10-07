@@ -13,11 +13,11 @@
 
 <head>
 
-  <title>Happy Birthday</title>
+  <title>Happy Birthday Chị 🎂</title>
 
   <meta charset="UTF-8" />
 
-  <meta name="description" content="Happy Birthday Anggie">
+  <meta name="description" content="Chúc mừng sinh nhật chị tuổi 28">
 
   <meta name="robots" content="index, follow" />
 
@@ -76,11 +76,30 @@
     /* Áp dụng font mới cho các dòng chữ trong trang */
 
     h1,
-    p,
-    .message p {
-
+    p {
       font-family: 'Quicksand', sans-serif !important;
+    }
 
+    .message {
+      position: absolute;
+      top: 80%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      text-align: center;
+      display: none;
+      z-index: 2000;
+    }
+
+    .message p {
+      font-family: 'Quicksand', sans-serif !important;
+      font-size: clamp(20px, 4vw, 48px) !important;
+      text-transform: uppercase !important;
+      color: #C4515C !important;
+      text-shadow: 2px 2px 2px #FFF !important;
+      display: none;
+      font-weight: bold !important;
+      margin: 15px 0 !important;
     }
 
 
@@ -188,7 +207,7 @@
 
       transform: translate(-50%, -50%) scale(0);
 
-      font-size: 40px;
+      font-size: clamp(26px, 5.5vw, 48px) !important;
 
       color: #ff0055;
       /* Đổi màu chữ sang hồng đậm cho nổi trên nền sáng */
@@ -198,7 +217,7 @@
       font-family: 'Dancing Script', cursive !important;
       /* Font chữ nghệ thuật */
 
-      text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.8);
+      text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.85);
 
       z-index: 9999;
 
@@ -206,7 +225,9 @@
 
       transition: all 1s ease-out;
 
-      width: 100%;
+      width: 95%;
+
+      padding: 0 10px;
 
       pointer-events: none;
 
@@ -683,40 +704,23 @@
 */
 
     .album-photo {
-
       display: none;
-
       position: absolute;
-
       width: 300px;
-      /* looks like landscape photo */
-
       height: auto;
-
       border: 5px solid white;
-
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-
       border-radius: 10px;
-
       transition: transform 0.3s ease;
-
+      cursor: pointer;
     }
-
-
 
     .album-photo:hover {
-
       transform: scale(1.05) rotate(0deg);
-
       z-index: 10;
-
     }
 
-
-
     /* Left side */
-
     .album-left-1 {
       top: 30px;
       left: 50px;
@@ -729,10 +733,7 @@
       transform: rotate(4deg);
     }
 
-
-
     /* Right side */
-
     .album-right-1 {
       top: 30px;
       right: 50px;
@@ -745,62 +746,183 @@
       transform: rotate(-4deg);
     }
 
-
-
-
-
-    /* ============================================== TEXT
-
-*/
-
-    h1,
-
-    p {
-
-      font-family: 'Lato', sans-serif;
-
-      font-weight: 300;
-
-      font-style: italic;
-
-      text-align: center;
-
-      margin-top: 30px;
-      width: 100%;
-
-      -webkit-user-select: none;
-
-      -moz-user-select: none;
-
-      -ms-user-select: none;
-
-      user-select: none;
-
+    .profile-img {
+      position: absolute;
+      bottom: 25px;
+      right: -215px;
+      width: 185px;
+      height: 185px;
+      border: 5px solid white;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s ease;
     }
 
+    .profile-img:hover {
+      transform: scale(1.05);
+      z-index: 10;
+    }
 
-
-    .profile-img {
-
+    .can-zoom {
+      display: none;
       position: absolute;
-      /* relative to .cake */
+      right: 65px;
+      top: 360px;
+      width: 200px;
+      height: auto;
+      opacity: 0.9;
+      z-index: 5;
+      transition: opacity 0.3s ease;
+    }
 
-      bottom: 30px;
-      /* 10px below cake */
+    .bannar {
+      max-width: 90% !important;
+      height: auto !important;
+    }
 
-      right: -170px;
-      /* 70px to the right of cake */
+    .navbar-fixed-bottom {
+      bottom: 0 !important;
+      margin-bottom: 0 !important;
+      border: none !important;
+      background: transparent !important;
+      padding: 10px 0 max(15px, env(safe-area-inset-bottom)) !important;
+      pointer-events: none !important;
+      z-index: 3000 !important;
+    }
 
-      width: 150px;
+    .navbar-fixed-bottom .btn {
+      pointer-events: auto !important;
+      border-radius: 30px !important;
+      padding: 10px 24px !important;
+      font-size: clamp(14px, 3.2vw, 17px) !important;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28) !important;
+      white-space: normal !important;
+      max-width: 90% !important;
+      letter-spacing: 0.5px !important;
+    }
 
-      height: 150px;
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.88);
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+      cursor: pointer;
+      padding: 15px;
+    }
 
-      border: 5px solid white;
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+      animation: fadeIn 0.3s ease;
+    }
 
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    /* Màn hình Tablet (768px - 991px) */
+    @media (max-width: 991px) {
+      .album-photo {
+        width: 190px;
+        height: auto;
+      }
+      .album-left-1 { top: 20px; left: 15px; }
+      .album-left-2 { top: 250px; left: 20px; }
+      .album-right-1 { top: 20px; right: 15px; }
+      .album-right-2 { top: 250px; right: 20px; }
+      .cake {
+        transform: scale(0.8);
+      }
+      .profile-img {
+        right: -130px;
+        width: 125px;
+        height: 125px;
+      }
+      .can-zoom {
+        display: none !important;
+      }
+    }
 
-      border-radius: 10px;
+    /* Màn hình Điện thoại Lớn & Nhỏ (<= 767px) */
+    @media (max-width: 767px) {
+      .album-photo {
+        width: 95px;
+        height: 130px;
+        border: 3px solid white;
+        border-radius: 8px;
+      }
+      .album-left-1 { top: 15px; left: 8px; transform: rotate(-5deg); }
+      .album-left-2 { top: 165px; left: 10px; transform: rotate(4deg); }
+      .album-right-1 { top: 15px; right: 8px; transform: rotate(5deg); }
+      .album-right-2 { top: 165px; right: 10px; transform: rotate(-4deg); }
+      .cake {
+        transform: scale(0.65);
+      }
+      .profile-img {
+        right: -75px;
+        bottom: 15px;
+        width: 75px;
+        height: 75px;
+        border-width: 2px;
+      }
+      .can-zoom {
+        display: none !important;
+      }
+      .message {
+        top: 85% !important;
+        width: 95% !important;
+      }
+      .message p {
+        font-size: 18px !important;
+        line-height: 1.4 !important;
+      }
+      .balloons {
+        width: 44px !important;
+        height: 80px !important;
+        background-size: 44px 80px !important;
+      }
+      .balloons h2 {
+        font-size: 22px !important;
+        line-height: 38px !important;
+        text-shadow: 2px 2px 3px #FFF !important;
+      }
+      .bulb-holder {
+        height: 48px !important;
+        padding-left: 2px !important;
+        padding-right: 2px !important;
+      }
+      .bulb {
+        width: 32px !important;
+        height: 32px !important;
+        background-size: 32px 32px !important;
+      }
+    }
 
+    /* Điện thoại xoay ngang (max-height: 520px) */
+    @media (max-height: 520px) {
+      .album-photo {
+        width: 75px;
+        height: 100px;
+      }
+      .album-left-1 { top: 8px; left: 8px; }
+      .album-left-2 { top: 120px; left: 10px; }
+      .album-right-1 { top: 8px; right: 8px; }
+      .album-right-2 { top: 120px; right: 10px; }
+      .cake {
+        transform: scale(0.48);
+      }
+      .message {
+        top: 88% !important;
+      }
+      .message p {
+        font-size: 17px !important;
+      }
     }
   </style>
 
@@ -814,13 +936,13 @@
 
   <div class="loading"></div>
 
-  <img src="assets/images/trinh4.jpg" class="album-photo album-left-1">
+  <img src="assets/images/profile_smile.jpg" class="album-photo album-left-1" alt="Photo 1">
 
-  <img src="assets/images/trinh1.jpg" class="album-photo album-left-2">
+  <img src="assets/images/poodle_photo.jpg" class="album-photo album-left-2" alt="Photo 2">
 
-  <img src="assets/images/trinh3.jpg" class="album-photo album-right-1">
+  <img src="assets/images/yellow_shirt.png" class="album-photo album-right-1" alt="Photo 3">
 
-  <img src="assets/images/trinh2.jpg" class="album-photo album-right-2">
+  <img src="assets/images/black_jacket.png" class="album-photo album-right-2" alt="Photo 4">
 
 
 
@@ -847,37 +969,37 @@
 
   <div class="balloons text-center" id="b2">
 
-    <h2 style="color:#0719D4;">B</h2>
+    <h2 style="color:#0719D4;">A</h2>
 
   </div>
 
   <div class="balloons text-center" id="b3">
 
-    <h2 style="color:#D14D39;">D</h2>
+    <h2 style="color:#D14D39;">P</h2>
 
   </div>
 
   <div class="balloons text-center" id="b4">
 
-    <h2 style="color:#8FAD00;">B</h2>
+    <h2 style="color:#8FAD00;">P</h2>
 
   </div>
 
   <div class="balloons text-center" id="b5">
 
-    <h2 style="color:#8377E4;">A</h2>
+    <h2 style="color:#8377E4;">Y</h2>
 
   </div>
 
   <div class="balloons text-center" id="b6">
 
-    <h2 style="color:#99C96A;">B</h2>
+    <h2 style="color:#99C96A;">2</h2>
 
   </div>
 
   <div class="balloons text-center" id="b7">
 
-    <h2 style="color:#20CFB4;">Y</h2>
+    <h2 style="color:#20CFB4;">8</h2>
 
   </div>
 
@@ -955,7 +1077,7 @@
 
         <div class="cake">
 
-          <p id="blow_instruction">Click vào nến để thổi nhé em!</p>
+          <p id="blow_instruction">Chị ước một điều ước rồi thổi nến nha! 🎂</p>
 
           <div class="velas">
 
@@ -973,7 +1095,7 @@
 
           <div class="cobertura"></div>
 
-          <img src="assets/images/trinh5.jpg" class="profile-img">
+          <img src="assets/images/birthday_cake_photo.jpg" class="profile-img" alt="Profile">
 
           <div class="bizcocho"></div>
 
@@ -985,50 +1107,25 @@
 
     <div class="row message">
       <div class="col-md-12">
-        <p>Hôm nay là một ngày...</p>
-        <p>đẹp như bao ngày khác</p>
-        <p>nhưng em có nhận ra</p>
-        <p>một năm nữa lại trôi qua</p>
-        <p>chỉ trong chớp mắt</p>
-        <p><strong>tuy nhiên...</strong></p>
-        <p>Em biết không..?</p>
-        <p>hôm nay lại cực kỳ đặc biệt</p>
-        <p>rất đặc biệt đối với em</p>
-        <p>và đó là lý do</p>
-        <p>Hãy cùng biến ngày hôm nay...</p>
-        <p>thành bữa tiệc tuyệt vời nhất</p>
-        <p>và cho phép anh...</p>
-        <p>được chia sẻ niềm vui này cùng em</p>
-        <p>Anh đã tự tay làm trang web này...</p>
-        <p>như một món quà sinh nhật nhỏ tặng em</p>
-        <p>Anh rất vui vì chúng ta đã có duyên quen nhau</p>
-        <p>cảm ơn em vì tất cả</p>
-        <p>Anh chúc em những điều tốt đẹp nhất</p>
-        <p>Chúc em một đời bình an</p>
-        <p>Mọi điều ước đều trở thành hiện thực</p>
-        <p>Hãy luôn nhớ về...</p>
-        <p>những ước mơ của mình nhé</p>
-        <p>em cứ sống như một chú chim tự do...</p>
-        <p>bay lượn trên bầu trời xanh thẳm</p>
-        <p>Giờ đây tuổi mới đã đến...</p>
-        <p>câu chuyện tuyệt vời của cuộc đời em</p>
-        <p>chỉ mới thực sự bắt đầu thôi</p>
-        <p>thật vậy..</p>
-        <p>nhưng...</p>
-        <p>đừng lo lắng nhé</p>
-        <p>và</p>
-        <p>tuổi mới này sẽ rực rỡ hơn rất nhiều</p>
-        <p>anh hy vọng</p>
-        <p>em sẽ tìm thấy...</p>
-        <p>thật nhiều hạnh phúc trên chặng đường sắp tới</p>
-        <p>hãy luôn giữ tinh thần lạc quan</p>
-        <p>tận hưởng từng khoảnh khắc...</p>
-        <p>mà em trải qua trong ngày hôm nay</p>
-        <p>hãy luôn nở nụ cười rạng rỡ nhất</p>
-        <p>và biến hôm nay thành kỷ niệm đẹp nhất..</p>
-        <p>cuối cùng...</p>
-        <p>anh muốn chúc em một lần nữa</p>
-        <p>Chúc mừng sinh nhật em ❤️</p>
+        <p>Gửi chị...</p>
+        <p>Hôm nay là một ngày thật đặc biệt ✨</p>
+        <p>Ngày đánh dấu cột mốc tuổi 28 của chị 🎂</p>
+        <p>Dù chúng mình mới chỉ nhắn tin làm quen được tròn 1 tuần thôi...</p>
+        <p>nhưng em cảm thấy rất vui và may mắn khi có dịp quen biết chị 😊</p>
+        <p>Những mẩu chuyện thường ngày cùng chị...</p>
+        <p>tuy ngắn ngủi nhưng luôn mang lại cho em cảm giác thật vui vẻ và thoải mái</p>
+        <p>Nhân ngày sinh nhật của chị...</p>
+        <p>Em tự tay chuẩn bị trang web nhỏ này</p>
+        <p>như một món quà bất ngờ nho nhỏ dành tặng riêng cho chị 🎁</p>
+        <p>Bước sang tuổi 28...</p>
+        <p>Em chúc chị luôn giữ trọn nụ cười rạng rỡ và nét trẻ trung, đáng yêu này nhé</p>
+        <p>Chúc chị công việc luôn thuận lợi, suôn sẻ và gặt hái thật nhiều thành công</p>
+        <p>Chúc mọi điều ước hôm nay của chị đều sớm trở thành hiện thực</p>
+        <p>Mong mỗi ngày trôi qua đều mang đến cho chị thật nhiều niềm vui và bình yên</p>
+        <p>Hy vọng tuổi 28 sẽ là một khởi đầu rực rỡ với thật nhiều trải nghiệm ngọt ngào</p>
+        <p>Và mong rằng thời gian tới, chúng mình sẽ có thêm nhiều dịp trò chuyện và hiểu nhau hơn nữa nhé!</p>
+        <p>Cuối cùng thì...</p>
+        <p>Chúc mừng sinh nhật chị tuổi 28 thật rực rỡ! 🎉💐✨</p>
       </div>
     </div>
 
@@ -1112,7 +1209,7 @@
 
   <div id="big_hbd_text">
 
-    CHÚC MỪNG SINH NHẬT TRINH ❤️
+    CHÚC MỪNG SINH NHẬT CHỊ TUỔI 28 ❤️
 
   </div>
 
