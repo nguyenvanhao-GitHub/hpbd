@@ -126,7 +126,7 @@
 
       transform: translateX(-50%);
 
-      width: min(440px, 90vw);
+      width: min(500px, 92vw);
 
       color: #ff3200;
 
@@ -723,55 +723,79 @@
 
     /* Left side */
     .album-left-1 {
-      top: 30px;
-      left: 50px;
-      width: 210px;
-      height: 265px;
-      object-position: center top;
+      top: 18px;
+      left: 32px;
+      width: 175px;
+      height: 215px;
+      object-position: center 60%;
       transform: rotate(-5deg);
     }
 
     .album-left-2 {
-      top: 325px;
-      left: 55px;
-      width: 255px;
-      height: 185px;
-      object-position: center center;
+      top: 250px;
+      left: 26px;
+      width: 175px;
+      height: 215px;
+      object-position: center 75%;
       transform: rotate(4deg);
+    }
+
+    .album-left-3 {
+      top: 485px;
+      left: 32px;
+      width: 210px;
+      height: 150px;
+      object-position: center center;
+      transform: rotate(-3deg);
     }
 
     /* Right side */
     .album-right-1 {
-      top: 30px;
-      right: 50px;
-      width: 210px;
-      height: 265px;
-      object-position: center 75%;
+      top: 18px;
+      right: 32px;
+      width: 175px;
+      height: 215px;
+      object-position: center 68%;
       transform: rotate(5deg);
     }
 
     .album-right-2 {
-      top: 320px;
-      right: 70px;
-      width: 165px;
+      top: 250px;
+      right: 26px;
+      width: 175px;
+      height: 215px;
+      object-position: center 78%;
+      transform: rotate(-4deg);
+    }
+
+    .album-right-3 {
+      top: 482px;
+      right: 45px;
+      width: 145px;
       height: auto;
       object-fit: contain;
       background: #f6f3ec;
-      transform: rotate(-4deg);
+      transform: rotate(3deg);
     }
 
     .profile-img {
       position: absolute;
       bottom: 25px;
-      right: -215px;
-      width: 185px;
-      height: 185px;
+      right: -205px;
+      width: 175px;
+      height: 175px;
       border: 5px solid white;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
       border-radius: 10px;
       object-fit: cover;
       cursor: pointer;
       transition: transform 0.3s ease;
+    }
+
+    .profile-img-left {
+      right: auto;
+      left: -205px;
+      object-position: center 78%;
     }
 
     .profile-img:hover {
@@ -782,9 +806,9 @@
     .can-zoom {
       display: none;
       position: absolute;
-      right: 245px;
+      right: 250px;
       top: 555px;
-      width: 145px;
+      width: 135px;
       height: auto;
       opacity: 0.9;
       z-index: 5;
@@ -843,21 +867,27 @@
     /* Màn hình Tablet (768px - 991px) */
     @media (max-width: 991px) {
       .album-photo {
-        width: 155px;
-        height: 195px;
+        width: 135px;
+        height: 165px;
         object-fit: cover;
       }
-      .album-left-1 { top: 20px; left: 15px; width: 155px; height: 195px; }
-      .album-left-2 { top: 245px; left: 15px; width: 175px; height: 130px; }
-      .album-right-1 { top: 20px; right: 15px; width: 155px; height: 195px; }
-      .album-right-2 { top: 240px; right: 20px; width: 125px; height: auto; }
+      .album-left-1 { top: 15px; left: 12px; width: 135px; height: 165px; }
+      .album-left-2 { top: 195px; left: 12px; width: 135px; height: 165px; }
+      .album-left-3 { top: 375px; left: 12px; width: 150px; height: 110px; }
+      .album-right-1 { top: 15px; right: 12px; width: 135px; height: 165px; }
+      .album-right-2 { top: 195px; right: 12px; width: 135px; height: 165px; }
+      .album-right-3 { top: 372px; right: 18px; width: 112px; height: auto; }
       .cake {
         transform: scale(0.8);
       }
       .profile-img {
         right: -130px;
-        width: 125px;
-        height: 125px;
+        width: 120px;
+        height: 120px;
+      }
+      .profile-img-left {
+        right: auto;
+        left: -130px;
       }
       .can-zoom {
         display: none !important;
@@ -867,25 +897,31 @@
     /* Màn hình Điện thoại Lớn & Nhỏ (<= 767px) */
     @media (max-width: 767px) {
       .album-photo {
-        width: 95px;
-        height: 125px;
+        width: 82px;
+        height: 105px;
         object-fit: cover;
         border: 3px solid white;
         border-radius: 8px;
       }
-      .album-left-1 { top: 15px; left: 8px; width: 95px; height: 125px; transform: rotate(-5deg); }
-      .album-left-2 { top: 160px; left: 8px; width: 105px; height: 80px; transform: rotate(4deg); }
-      .album-right-1 { top: 15px; right: 8px; width: 95px; height: 125px; transform: rotate(5deg); }
-      .album-right-2 { top: 155px; right: 10px; width: 82px; height: auto; transform: rotate(-4deg); }
+      .album-left-1 { top: 12px; left: 6px; width: 82px; height: 105px; transform: rotate(-5deg); }
+      .album-left-2 { top: 130px; left: 6px; width: 82px; height: 105px; transform: rotate(4deg); }
+      .album-left-3 { top: 248px; left: 6px; width: 92px; height: 68px; transform: rotate(-3deg); }
+      .album-right-1 { top: 12px; right: 6px; width: 82px; height: 105px; transform: rotate(5deg); }
+      .album-right-2 { top: 130px; right: 6px; width: 82px; height: 105px; transform: rotate(-4deg); }
+      .album-right-3 { top: 246px; right: 8px; width: 72px; height: auto; transform: rotate(3deg); }
       .cake {
         transform: scale(0.65);
       }
       .profile-img {
         right: -75px;
         bottom: 15px;
-        width: 75px;
-        height: 75px;
+        width: 72px;
+        height: 72px;
         border-width: 2px;
+      }
+      .profile-img-left {
+        right: auto;
+        left: -75px;
       }
       .can-zoom {
         display: none !important;
@@ -923,13 +959,15 @@
     /* Điện thoại xoay ngang (max-height: 520px) */
     @media (max-height: 520px) {
       .album-photo {
-        width: 75px;
-        height: 95px;
+        width: 68px;
+        height: 85px;
       }
-      .album-left-1 { top: 8px; left: 8px; width: 75px; height: 95px; }
-      .album-left-2 { top: 115px; left: 8px; width: 85px; height: 62px; }
-      .album-right-1 { top: 8px; right: 8px; width: 75px; height: 95px; }
-      .album-right-2 { top: 112px; right: 10px; width: 65px; height: auto; }
+      .album-left-1 { top: 8px; left: 8px; width: 68px; height: 85px; }
+      .album-left-2 { top: 102px; left: 8px; width: 68px; height: 85px; }
+      .album-left-3 { top: 196px; left: 8px; width: 76px; height: 55px; }
+      .album-right-1 { top: 8px; right: 8px; width: 68px; height: 85px; }
+      .album-right-2 { top: 102px; right: 8px; width: 68px; height: 85px; }
+      .album-right-3 { top: 195px; right: 10px; width: 58px; height: auto; }
       .cake {
         transform: scale(0.48);
       }
@@ -952,13 +990,17 @@
 
   <div class="loading"></div>
 
-  <img src="assets/images/emmiu_mirror.jpg" class="album-photo album-left-1" alt="Emm iuu 1">
+  <img src="assets/images/emmiu_red_dress.jpg" class="album-photo album-left-1" alt="Emm iuu váy đỏ">
 
-  <img src="assets/images/emmiu_flowers.jpg" class="album-photo album-left-2" alt="Bó hoa tặng emm iuu">
+  <img src="assets/images/emmiu_beret.jpg" class="album-photo album-left-2" alt="Emm iuu mũ nồi">
 
-  <img src="assets/images/emmiu_wall.jpg" class="album-photo album-right-1" alt="Emm iuu 2">
+  <img src="assets/images/emmiu_flowers.jpg" class="album-photo album-left-3" alt="Bó hoa tặng emm iuu">
 
-  <img src="assets/images/emmiu_polaroid.jpg" class="album-photo album-right-2" alt="Kỷ niệm của tụi mình">
+  <img src="assets/images/emmiu_sunset.jpg" class="album-photo album-right-1" alt="Emm iuu hoàng hôn">
+
+  <img src="assets/images/emmiu_book.jpg" class="album-photo album-right-2" alt="Emm iuu đọc sách">
+
+  <img src="assets/images/emmiu_polaroid.jpg" class="album-photo album-right-3" alt="Kỷ niệm của tụi mình">
 
 
 
@@ -1104,6 +1146,8 @@
           </div>
 
           <div class="cobertura"></div>
+
+          <img src="assets/images/emmiu_boba.jpg" class="profile-img profile-img-left" alt="Emm iuu uống trà sữa">
 
           <img src="assets/images/emmiu_hands.jpg" class="profile-img" alt="Nắm tay emm iuu">
 
