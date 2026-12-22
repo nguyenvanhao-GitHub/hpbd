@@ -826,22 +826,26 @@
     }
 
     .love-flower-card::before {
-      content: "🌸";
+      content: "";
       position: absolute;
-      top: -13px;
-      left: -12px;
-      font-size: 22px;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+      top: -16px;
+      left: -16px;
+      width: 34px;
+      height: 34px;
+      background: url('assets/images/petals/carnation_pink.png') center/contain no-repeat;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
       pointer-events: none;
     }
 
     .love-flower-card::after {
-      content: "🌸";
+      content: "";
       position: absolute;
-      top: -13px;
-      right: -12px;
-      font-size: 22px;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+      top: -16px;
+      right: -16px;
+      width: 34px;
+      height: 34px;
+      background: url('assets/images/petals/carnation_rose.png') center/contain no-repeat;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
       pointer-events: none;
     }
 
@@ -878,9 +882,11 @@
 
     .floating-petal {
       position: absolute;
-      top: -40px;
-      opacity: 0.82;
+      top: -50px;
+      opacity: 0.88;
       user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 6px rgba(180, 70, 90, 0.22));
       animation-name: petalFall;
       animation-timing-function: linear;
       animation-iteration-count: infinite;
@@ -1385,7 +1391,7 @@
 
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
 
-<script src="js/effect.js?v=2"></script>
+<script src="js/effect.js?v=3"></script>
 
 <!-- Google tag (gtag.js) -->
 

@@ -78,15 +78,24 @@ $('document').ready(function(){
 	function startFloatingPetals() {
 		var container = document.getElementById('petalContainer');
 		if (!container || container.childElementCount > 0) return;
-		var symbols = ['🌸', '🌺', '🌷', '✿', '❀', '🤍'];
-		for (var i = 0; i < 18; i++) {
-			var el = document.createElement('span');
+		var flowers = [
+			'assets/images/petals/carnation_pink.png',
+			'assets/images/petals/carnation_rose.png',
+			'assets/images/petals/carnation_red.png',
+			'assets/images/petals/carnation_orange.png',
+			'assets/images/petals/carnation_green.png'
+		];
+		for (var i = 0; i < 20; i++) {
+			var el = document.createElement('img');
 			el.className = 'floating-petal';
-			el.textContent = symbols[i % symbols.length];
-			el.style.left = (Math.random() * 96 + 2) + '%';
-			el.style.fontSize = (14 + Math.random() * 12) + 'px';
-			el.style.animationDuration = (8 + Math.random() * 8) + 's';
-			el.style.animationDelay = (Math.random() * 8) + 's';
+			el.src = flowers[i % flowers.length];
+			el.alt = '';
+			var size = Math.round(24 + Math.random() * 18);
+			el.style.width = size + 'px';
+			el.style.height = 'auto';
+			el.style.left = (Math.random() * 94 + 2) + '%';
+			el.style.animationDuration = (9 + Math.random() * 8) + 's';
+			el.style.animationDelay = (-Math.random() * 8) + 's';
 			container.appendChild(el);
 		}
 	}
