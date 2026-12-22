@@ -69,8 +69,27 @@ $('document').ready(function(){
 
 		$('.can-zoom').fadeIn('slow');
 
+		// Start gentle floating flower petals decoration
+		startFloatingPetals();
+
 		});
 	});
+
+	function startFloatingPetals() {
+		var container = document.getElementById('petalContainer');
+		if (!container || container.childElementCount > 0) return;
+		var symbols = ['🌸', '🌺', '🌷', '✿', '❀', '🤍'];
+		for (var i = 0; i < 18; i++) {
+			var el = document.createElement('span');
+			el.className = 'floating-petal';
+			el.textContent = symbols[i % symbols.length];
+			el.style.left = (Math.random() * 96 + 2) + '%';
+			el.style.fontSize = (14 + Math.random() * 12) + 'px';
+			el.style.animationDuration = (8 + Math.random() * 8) + 's';
+			el.style.animationDelay = (Math.random() * 8) + 's';
+			container.appendChild(el);
+		}
+	}
 
 	function getRandFlight() {
 		var maxW = Math.max(260, $(window).width() - 80);
@@ -284,7 +303,7 @@ $('document').ready(function(){
 });
 
 // Zoom (lightbox) feature
-$('.album-photo, .profile-img').click(function() {
+$('.album-photo, .profile-img, .love-flower-img').click(function() {
     var src = $(this).attr('src');
     $('#lightbox img').attr('src', src);
 
