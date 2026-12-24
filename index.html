@@ -972,6 +972,9 @@
 
     /* Màn hình Tablet (768px - 991px) */
     @media (max-width: 991px) {
+      .bannar {
+        max-width: 58% !important;
+      }
       .album-photo {
         width: 132px;
         height: 162px;
@@ -997,7 +1000,7 @@
         height: 122px;
       }
       .love-flower-card {
-        bottom: -135px;
+        bottom: -145px;
         width: 240px;
       }
       .can-zoom {
@@ -1005,46 +1008,65 @@
       }
     }
 
-    /* Màn hình Điện thoại Lớn & Nhỏ (<= 767px) */
+    /* Màn hình Điện thoại Lớn & Nhỏ (<= 767px - Xiaomi Redmi 11, iPhone, Samsung...) */
     @media (max-width: 767px) {
+      .bannar {
+        max-width: 82% !important;
+        margin-top: 2px;
+      }
+      /* 5 ảnh chân dung xếp thành hàng Polaroid gọn gàng bên dưới chữ Happy Birthday & bóng bay */
       .album-photo {
-        width: 78px;
-        height: 100px;
+        width: 18vw;
+        max-width: 74px;
+        height: 92px;
         object-fit: cover;
         border: 3px solid white;
         border-radius: 8px;
+        z-index: 6;
       }
-      .album-left-1 { top: 12px; left: 6px; width: 78px; height: 100px; transform: rotate(-5deg); }
-      .album-left-2 { top: 124px; left: 6px; width: 78px; height: 100px; transform: rotate(4deg); }
-      .album-left-3 { top: 236px; left: 6px; width: 78px; height: 100px; transform: rotate(-3deg); }
-      .album-right-1 { top: 45px; right: 6px; width: 82px; height: 108px; transform: rotate(5deg); }
-      .album-right-2 { top: 175px; right: 6px; width: 82px; height: 108px; transform: rotate(-4deg); }
+      .album-left-1 { top: 236px; left: 2%; right: auto; width: 18vw; max-width: 74px; height: 92px; transform: rotate(-4deg); }
+      .album-left-2 { top: 240px; left: 21.5%; right: auto; width: 18vw; max-width: 74px; height: 92px; transform: rotate(3deg); }
+      .album-left-3 { top: 235px; left: 41%; right: auto; width: 18vw; max-width: 74px; height: 92px; transform: rotate(-2deg); }
+      .album-right-1 { top: 240px; left: 60.5%; right: auto; width: 18vw; max-width: 74px; height: 92px; transform: rotate(3deg); }
+      .album-right-2 { top: 236px; left: 80%; right: auto; width: 18vw; max-width: 74px; height: 92px; transform: rotate(-4deg); }
+      .cake-cover {
+        margin-top: 255px !important;
+      }
       .cake {
-        transform: scale(0.65);
+        transform: scale(0.62);
+        transform-origin: top center;
+      }
+      #blow_instruction {
+        top: -54px;
+        font-size: 20px;
+      }
+      .floating-petal {
+        max-width: 30px !important;
+        opacity: 0.78;
       }
       .profile-img {
-        right: -88px;
-        bottom: 12px;
-        width: 78px;
+        right: -130px;
+        bottom: 18px;
+        width: 112px;
         height: auto;
-        border-width: 3px;
+        border-width: 4px;
       }
       .profile-img-left {
         right: auto;
-        left: -92px;
-        bottom: 15px;
-        width: 86px;
-        height: 86px;
+        left: -135px;
+        bottom: 22px;
+        width: 120px;
+        height: 120px;
       }
       .love-flower-card {
-        bottom: -135px;
-        width: 225px;
+        bottom: -150px;
+        width: 245px;
       }
       .can-zoom {
         display: none !important;
       }
       .message {
-        top: 88% !important;
+        top: 86% !important;
         width: 95% !important;
       }
       .message p {
@@ -1052,38 +1074,44 @@
         line-height: 1.4 !important;
       }
       .balloons {
-        width: 44px !important;
-        height: 80px !important;
-        background-size: 44px 80px !important;
+        width: 42px !important;
+        height: 76px !important;
+        background-size: 42px 76px !important;
       }
       .balloons h2 {
-        font-size: 22px !important;
-        line-height: 38px !important;
+        font-size: 20px !important;
+        line-height: 36px !important;
         text-shadow: 2px 2px 3px #FFF !important;
       }
       .bulb-holder {
-        height: 48px !important;
+        height: 46px !important;
         padding-left: 2px !important;
         padding-right: 2px !important;
       }
       .bulb {
-        width: 32px !important;
-        height: 32px !important;
-        background-size: 32px 32px !important;
+        width: 30px !important;
+        height: 30px !important;
+        background-size: 30px 30px !important;
       }
     }
 
     /* Điện thoại xoay ngang (max-height: 520px) */
     @media (max-height: 520px) {
+      .bannar {
+        max-width: 45% !important;
+      }
       .album-photo {
         width: 66px;
         height: 82px;
       }
-      .album-left-1 { top: 8px; left: 8px; width: 66px; height: 82px; }
-      .album-left-2 { top: 98px; left: 8px; width: 66px; height: 82px; }
-      .album-left-3 { top: 188px; left: 8px; width: 66px; height: 82px; }
-      .album-right-1 { top: 28px; right: 8px; width: 68px; height: 86px; }
-      .album-right-2 { top: 132px; right: 8px; width: 68px; height: 86px; }
+      .album-left-1 { top: 8px; left: 8px; right: auto; width: 66px; height: 82px; }
+      .album-left-2 { top: 98px; left: 8px; right: auto; width: 66px; height: 82px; }
+      .album-left-3 { top: 188px; left: 8px; right: auto; width: 66px; height: 82px; }
+      .album-right-1 { top: 28px; left: auto; right: 8px; width: 68px; height: 86px; }
+      .album-right-2 { top: 132px; left: auto; right: 8px; width: 68px; height: 86px; }
+      .cake-cover {
+        margin-top: 20px !important;
+      }
       .cake {
         transform: scale(0.48);
       }
@@ -1391,7 +1419,7 @@
 
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
 
-<script src="js/effect.js?v=4"></script>
+<script src="js/effect.js?v=5"></script>
 
 <!-- Google tag (gtag.js) -->
 

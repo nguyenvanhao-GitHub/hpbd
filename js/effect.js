@@ -9,7 +9,7 @@ $('document').ready(function(){
 		var vw = winW / 2;
 		var isMobile = winW < 768;
 		var step = isMobile ? Math.min(44, (winW - 30) / 7) : 95;
-		var topPos = isMobile ? 180 : 240;
+		var topPos = isMobile ? 148 : 240;
 		var bOffset = isMobile ? (step / 2) : 50;
 
 		$('#b11').stop().animate({top: topPos, left: vw - 3 * step - bOffset}, 400);
